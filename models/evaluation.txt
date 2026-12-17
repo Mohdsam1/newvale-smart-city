@@ -1,0 +1,5 @@
+forecast MAE (percentage points) 8.87
+prior24 MAE (percentage points) 10.94
+Rows 720 training 552 testing 144
+Worker minutes 31 fixed 10 workers 80
+Cache hits 236 of 240 requests

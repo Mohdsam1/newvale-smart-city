@@ -1,0 +1,12 @@
+digraph G {
+graph[bgcolor="white",pad=.2,nodesep=.32,ranksep=.32]
+node[shape=box style="rounded,filled" color="#9cbfcb" fillcolor="#eff6fa" fontname="DejaVu Sans" fontsize=11 fontcolor="#103349" margin=".15,.10"]
+edge[color="#397484" arrowsize=.65 fontname="DejaVu Sans" fontsize=9]
+a[label="Traffic, air and bins"];b[label="Clinic gateway\nAggregate counts"];c[label="Energy meters"]
+g[label="Device gateway   /   MQTT over TLS or HTTPS\nDevice certificates and topic permissions"]
+q[label="Pub/Sub   /   Event queue"];p[label="Cloud Run workers\nValidate and deduplicate" fillcolor="#123a51" fontcolor=white]
+d[label="Dead-letter topic\nInspect and replay"];s[label="Cloud Storage\nPrivate archive"];w[label="BigQuery\nDaily partitions"];m[label="Vertex AI\nScheduled training"];u[label="Cloud Run API\nCached summaries"];l[label="HTTPS load balancer\nCloud Armor and IAP"];z[label="Council dashboard"]
+a->g;b->g;c->g;g->q;q->p;p->d[label="failed retries"];p->s;p->w;w->m;w->u;m->u[label="predictions"];u->l[dir=both];l->z[dir=both]
+{rank=same;s;w;d}{rank=same;m;u}{rank=same;l;z}
+labelloc=b;label="Cross-cutting controls    /    IAM roles, encryption, audit logs and monitoring";fontname="DejaVu Sans";fontsize=11
+}

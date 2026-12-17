@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newvale operations</title>
+<style>body{margin:0;background:#edf3f5;color:#103349;font:17px system-ui}header{background:#0c3248;color:white;padding:24px 6%}main{max-width:1100px;margin:auto;padding:3%}article{padding:20px;background:white;border-radius:14px;margin:14px 0}h1,h2{margin:4px 0 12px}h2{font-size:22px}label{display:block;margin:15px 0}input{width:100%}section{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}b{display:block;color:#006e69;font-size:26px}canvas{width:100%;height:auto}small{color:#466477}summary{cursor:pointer}#note{color:#8d410c}</style>
+<header>NEWVALE CITY COUNCIL<h1>City operations</h1>January 2026 &nbsp; / &nbsp; Synthetic data replay</header>
+<main><article><h2>Daily service summary</h2><label>January <output id="day"></output><input id="slider" type="range" min="1" max="30" value="25"></label><section id="stats"></section><p id="note"></p><small>Traffic and AQI are daily averages. The monitoring count includes repeat observations. High fill means above 80%.</small></article>
+<article><h2>Traffic density (%) during the six-day test</h2><p style="color:#006e69">Actual (teal) &nbsp; <span style="color:#aa4b13">One-hour forecast (orange)</span></p><canvas width="1040" height="256" id="chart"></canvas><small>25–30 January, hourly. The forecast uses only calendar information and earlier measurements.</small></article>
+<article><details open><summary>Cloud architecture and controls</summary><p>Gateways authenticate devices and publish sensor events to Pub/Sub. Cloud Run validates events before writing archives to Cloud Storage and summaries to BigQuery. A protected API serves the dashboard.</p><p>Health monitoring contributes counts only. IAM restricts raw access. Failed events enter a dead-letter topic for review.</p></details></article></main>
+<script>
+const days=DAILY_DATA,pairs=PRED_DATA,el=id=>document.getElementById(id),s=el('slider');
+function update(){let v=days[s.value-1];el('day').value=s.value;el('stats').innerHTML=['Traffic (%)','AQI','Energy (kWh)','High-fill readings','Monitor samples'].map((t,i)=>'<div>'+t+'<b>'+v[i]+'</b></div>').join('');el('note').textContent=v[3]?'Review '+v[3]+' high-fill observations before dispatching collection crews.':'No high-fill readings this day.'}
+s.oninput=update;update();
+const c=el('chart').getContext('2d');c.font='16px system-ui';c.fillStyle='#345';
+for(let n=0;n<=100;n+=25){let y=215-2*n;c.fillText(n,2,y+5);c.fillStyle='#dae6ec';c.fillRect(42,y,990,1);c.fillStyle='#345'}
+for(let n=0;n<6;n++)c.fillText((25+n)+' Jan',45+n*165,245);
+['#007872','#c35413'].forEach((color,j)=>{c.strokeStyle=color;c.lineWidth=2.5;c.beginPath();pairs.forEach((r,i)=>c.lineTo(45+i*6.87,215-r[j]*2));c.stroke()})
+</script></html>
